@@ -75,3 +75,11 @@ Die Kurve wird einmal entlang der Fahrbahn integriert. Kamera, Autos und die zwe
 Der Browser hat eine Lieferung mit fünf knappen Pässen und 8,7 Sekunden Restzeit abgeschlossen. Ein zweiter Versuch endete am Auto, ein dritter durch Zeitablauf. Pause und Neustart sind ebenfalls geprüft. Beim Abbiegen endet der breite Boulevard. Der Tacho zeigt 57 km/h und die schmale Gasse beginnt direkt vor dem Vorderrad. Prüfe den Vergleich bei identischer Eingabefolge. Miss die Bildrate mit laufender Uhr. Prüfe Start und Steuerung bei 320 Pixeln Breite, Hoch- und Querformat. Spiele zu zweit bis zur Wertung, trenne den Datenkanal und prüfe Wiederaufnahme und Revanche. Protokolliere, was wirklich auf Geräten und was in Browserprozessen geprüft wurde.
 
 Die Strecke interpretiert New York frei. Es gibt keine echte Stadtkarte. Das Fahrrad folgt dem Straßenzug, die Autos halten ihre Spuren und reagieren auf Ampelphasen. Die Fahrt lässt sich am besten im Querformat überblicken.
+
+## Auftrag für die Überarbeitung nach Passregen
+
+Übertrage die Erkenntnisse zur vorausschauenden Kamera, lesbaren Fahrhinweisen und ruckelfreien Bedienung auf Kurierschicht. Die Fahrregeln, Strecken, Tasten, Geschwindigkeiten, Bestleistungen und das Online-Duell bleiben erhalten. Die Hilfe darf keine Eingabe übernehmen.
+
+Eine kurze Ansage am Rand hilft in einer hellen Straße mehr als ein weiteres Schild im Bild. Aus der gleichen Kurvenliste Straße und Ansage ableiten. Bei der Anfahrt aufs Ziel muss die Übergabe Vorrang haben.
+
+Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.

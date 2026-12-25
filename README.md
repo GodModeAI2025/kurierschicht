@@ -28,7 +28,19 @@ Den Link privat behandeln. Er öffnet den freien Platz. Für den Verbindungsaufb
 
 Die Einstellung für den Ton bleibt lokal im Browser.
 
-## Bildvergleich
+## Fahrhinweise und Kameraführung
+
+Die Route sagt den Richtungswechsel vor den leuchtenden Wegweisern an. Der Blick geht mit dem Tempo weiter in die Kurve. Auf der Zielgeraden erscheint Paket 08 als Zielhinweis.
+
+Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerecht. Die Einstellung wird beim Laden gelesen. [Fahrvergleich und Prüfung](docs/RENNTEST.md)
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Kurierschicht, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Kurierschicht, optimierte Fahrt](bilder/fahrt-neu.jpg) |
+
+253 m vor der Übergabe an der ersten engen Rechtskurve, jeweils bei Spielschritt 437.
+
+## Erster Bildvergleich
 
 Beim Abbiegen endet der breite Boulevard. Der Tacho zeigt 57 km/h und die schmale Gasse beginnt direkt vor dem Vorderrad. Beide Aufnahmen zeigen denselben Spielschritt 552 bei gleicher Eingabe und 1152 × 648 Pixeln.
 

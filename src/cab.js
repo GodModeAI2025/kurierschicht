@@ -4,9 +4,9 @@ import {mesh,mat,group,box,rod,bake,unlit,loft,loftGeo,disc,torus,orb,paint,labe
 
 export function mitt(parent,s=1,muddy=false){
   const wrist=group(parent);
-  const glove=mat(muddy?0x553b2b:0x151b26,{roughness:.65}),panel=mat(muddy?0x392824:0x304356);
+  const glove=mat(muddy?0x553b2b:0x344656,{roughness:.59}),panel=mat(muddy?0x392824:0x497191);
   const cuff=mat(muddy?0xdc4617:0xff9d43),thread=mat(0xe1e0cf);
-  const outer=mat(muddy?0x373f3d:0x263346);
+  const outer=mat(muddy?0x373f3d:0x344d65);
   const arm=loft(wrist,outer,[[-.09,.051,.041],[0,.055,.043],[.07,.064,.057],[.24,.076,.073],[.36,.091,.092]],13);
   arm.position.set(s*.034,-.042,.115);arm.rotation.set(1.95,0,-s*.55,'YXZ');
   const hand=loft(wrist,glove,[[-.054,.031,.011],[-.037,.048,.033],[0,.062,.047],[.062,.056,.046],[.097,.05,.04],[.139,.048,.035],[.15,.016,.018]],14);

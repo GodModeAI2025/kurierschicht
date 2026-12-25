@@ -1,5 +1,5 @@
 import * as T from 'three';
-import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
+import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
 import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb} from './art.js';
 import {person} from './people.js';
 import {track,roadMap} from './street.js';
@@ -8,7 +8,8 @@ import {brick,walls,tower,ladder,palette,shop,sign} from './city.js';
 import {cockpit} from './cab.js';
 
 const r=random(73),goal=354;
-const heading=d=>1.15*smooth(102,148,d)-1.04*smooth(209,266,d)+.41*smooth(300,342,d);
+const turns=[[102,148,1.15],[209,266,-1.04],[300,342,.41]];
+const heading=d=>turns.reduce((angle,[start,end,delta])=>angle+delta*smooth(start,end,d),0);
 const road=track(426,heading);
 const width=d=>9.6-4.95*smooth(109,139,d)+2.05*smooth(249,279,d);
 const lights=[],cars=[],walkers=[],streetLamps=[];
@@ -19,7 +20,7 @@ const names=['NOODLE YD','VEGA PRINT','BAY COFFEE','INK DEPOT','LUCAS FIX','FIVE
 let light,bike,clock,x,d,speed,side,lean,tilt,extra,hit,nextTick;
 function street(){
   const m=roadMap(),old=roadMap({stone:true,lines:false,color:'#342c30',seed:82});
-  const asfalt=mat(0xc0cde0,{map:m,emissiveMap:m,emissive:0x9ca5c5,emissiveIntensity:.72,bumpMap:m,bumpScale:.052,roughness:.6});
+  const asfalt=mat(0xc0cde0,{map:m,emissiveMap:m,emissive:0x9ca5c5,emissiveIntensity:.58,bumpMap:m,bumpScale:.047,roughness:.46});
   const paving=mat(0xe3cebc,{map:old,emissiveMap:old,emissive:0x9f87a9,emissiveIntensity:.55,bumpMap:old,bumpScale:.116,roughness:.83});
   const sidewalk=mat(0x706875),painted=mat(0xddcfba),iron=mat(0x33303c);
   road.strip(scene,-12,128,z=>-width(z),width,asfalt,0,23);
@@ -165,7 +166,7 @@ function traffic(){
 }
 function setup(){
   stats(['time','Zeit'],['left','Noch'],['bonus','Nah vorbei']);
-  light=world({top:'#322456',horizon:'#f9a58b',ground:'#68465a',light:'#ffb676',ambient:'#98aafc',fog:'#c88d9f',sun:[46,32,-66],power:2.55,hemi:1.53,density:.0091,shadow:29,reflect:.32,exposure:1.08});
+  light=world({top:'#27234e',horizon:'#ffae86',ground:'#916d76',light:'#ffc489',ambient:'#acc7ff',fog:'#b3849b',sun:[46,34,-66],power:2.47,hemi:1.72,density:.0079,shadow:28,reflect:.37,exposure:1.08});
   street();district();traffic();
   const lamp=new T.SpotLight(0xffedcc,14,18,.53,.85,1.42);
   lamp.position.set(0,-.17,-.4);lamp.target.position.set(0,-1.7,-6.5);camera.add(lamp,lamp.target);
@@ -255,12 +256,19 @@ function draw(dt,t){
   const rough=d>128?.015:.004;
   const bounce=sin(d*3.1)*.008+rough*sin(d*7.9);
   const at=road.point(d,x,1.64+bounce-.41*hit);
-  const aim=road.point(d+11,x+side*.36,1.34);
+  const aim=road.point(d+9+speed*.38,x+side*.29,1.34);
   light.follow(at.x,0,at.z);
   const fov=69+speed*.54+(camera.aspect<1?8:0);
-  view(at,aim,fov,dt,13,lean*.64+hit*.41);
+  view(at,aim,fov,dt,14,lean*.47+hit*.39);
   bike.move({turn:tilt,tilt:sin(d*.95)*.014,dy:bounce*.34,t,vibe:rough*.17,z:-speed*.0018,fov});
   bike.show(speed);
+  const turn=turns.find(([start,end])=>start-d<max(24,speed*3)&&d<end-6);
+  if(d>goal-30)guide('Paket 08 · Übergabe',0);
+  else if(turn){
+    const [start,,delta]=turn;
+    const direction=delta>0?'Rechts':'Links';
+    guide(direction+(start-d>max(1,speed*.23)?' in '+Math.ceil(start-d)+' m':''),Math.sign(delta)*1.25);
+  }else guide('');
   setText('#time',max(0,clock).toFixed(1).replace('.',',')+' s');setText('#left',max(0,Math.ceil(goal-d))+' m');setText('#bonus',extra);
   $('#time').style.color=clock<6?'#ff8c63':'';
 }
@@ -274,5 +282,5 @@ const duo=race({
 });
 run({duo,id:'kurierschicht',title:'Kurier\nschicht',over:'NYC   /   Paket 08',text:'354 Meter bis zur Übergabe. Bleib zwischen den Autos. Jeder knappe Pass schenkt dir 1,2 Sekunden.',aside:'Am großen Leuchtschild rechts ins Kopfsteinpflaster.',start:'Losfahren',
   keys:'↑   Treten      ↓   Bremsen      ← →   Lehnen\nOder mit gedrückter Maus lenken und beschleunigen.',
-  phone:'Steuerkreis nach oben zum Treten, seitlich zum Lehnen. Rechts bremsen.',
+  phone:'Links nach oben treten, seitlich lenken. Rechts bremsen.',
   actions:[['Space','Bremse','␣']],mouseAxis:true,victory:'Schicht geschafft',loss:'Lieferung abgebrochen',setup,reset,tick,draw});
