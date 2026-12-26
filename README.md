@@ -2,6 +2,8 @@
 
 [**Spielen**](https://godmodeai2025.github.io/kurierschicht/)
 
+[**Spielszene als GIF** · 3,0 s](bilder/spiel.gif) · [Vorher und nachher](PROMPT.md#bildvergleich) · [Steuerung](PROMPT.md#bedienung) · [Architektur](docs/ARCHITEKTUR.md)
+
 Paket 08 muss in 26 Sekunden ans andere Ende der Schichtstrecke. Auf 354 Metern führt die Route vom Boulevard ins Kopfsteinpflaster. Ein knapper Pass bringt 1,2 Sekunden. Wer ein Auto berührt, muss neu starten.
 
 ## Start und Steuerung

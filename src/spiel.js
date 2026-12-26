@@ -20,8 +20,8 @@ const names=['NOODLE YD','VEGA PRINT','BAY COFFEE','INK DEPOT','LUCAS FIX','FIVE
 let light,bike,clock,x,d,speed,side,lean,tilt,extra,hit,nextTick;
 function street(){
   const m=roadMap(),old=roadMap({stone:true,lines:false,color:'#342c30',seed:82});
-  const asfalt=mat(0xc0cde0,{map:m,emissiveMap:m,emissive:0x9ca5c5,emissiveIntensity:.58,bumpMap:m,bumpScale:.047,roughness:.46});
-  const paving=mat(0xe3cebc,{map:old,emissiveMap:old,emissive:0x9f87a9,emissiveIntensity:.55,bumpMap:old,bumpScale:.116,roughness:.83});
+  const asfalt=mat(0xc0cde0,{map:m,emissiveMap:m,emissive:0x9ca5c5,emissiveIntensity:.4,bumpMap:m,bumpScale:.069,roughness:.31});
+  const paving=mat(0xe3cebc,{map:old,emissiveMap:old,emissive:0x9f87a9,emissiveIntensity:.48,bumpMap:old,bumpScale:.144,roughness:.83});
   const sidewalk=mat(0x706875),painted=mat(0xddcfba),iron=mat(0x33303c);
   road.strip(scene,-12,128,z=>-width(z),width,asfalt,0,23);
   road.strip(scene,128,426,z=>-width(z),width,paving,0,12.5);
@@ -166,7 +166,7 @@ function traffic(){
 }
 function setup(){
   stats(['time','Zeit'],['left','Noch'],['bonus','Nah vorbei']);
-  light=world({top:'#27234e',horizon:'#ffae86',ground:'#916d76',light:'#ffc489',ambient:'#acc7ff',fog:'#b3849b',sun:[46,34,-66],power:2.47,hemi:1.72,density:.0079,shadow:28,reflect:.37,exposure:1.08});
+  light=world({top:'#27234e',horizon:'#ffae86',ground:'#916d76',light:'#ffc489',ambient:'#acc7ff',fog:'#b3849b',sun:[46,34,-66],power:2.74,hemi:1.91,density:.0066,shadow:28,reflect:.37,exposure:1.08});
   street();district();traffic();
   const lamp=new T.SpotLight(0xffedcc,14,18,.53,.85,1.42);
   lamp.position.set(0,-.17,-.4);lamp.target.position.set(0,-1.7,-6.5);camera.add(lamp,lamp.target);
@@ -281,6 +281,6 @@ const duo=race({
   locate(o,[m,at,lane,roll]){road.place(o,at,lane,.032);o.rotateZ(roll);return at-d}
 });
 run({duo,id:'kurierschicht',title:'Kurier\nschicht',over:'NYC   /   Paket 08',text:'354 Meter bis zur Übergabe. Bleib zwischen den Autos. Jeder knappe Pass schenkt dir 1,2 Sekunden.',aside:'Am großen Leuchtschild rechts ins Kopfsteinpflaster.',start:'Losfahren',
-  keys:'↑   Treten      ↓   Bremsen      ← →   Lehnen\nOder mit gedrückter Maus lenken und beschleunigen.',
-  phone:'Links nach oben treten, seitlich lenken. Rechts bremsen.',
+  controls:[['↑','Treten'],['← →','Lenken'],['↓ / Leertaste','Bremsen'],['Maus ziehen','Steuern und beschleunigen']],
+  phone:'Links nach oben ziehen zum Treten, seitlich zum Lenken. Rechts bremsen.',
   actions:[['Space','Bremse','␣']],mouseAxis:true,victory:'Schicht geschafft',loss:'Lieferung abgebrochen',setup,reset,tick,draw});

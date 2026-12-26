@@ -83,3 +83,33 @@ Die Strecke interpretiert New York frei. Es gibt keine echte Stadtkarte. Das Fah
 Eine kurze Ansage am Rand hilft in einer hellen Straße mehr als ein weiteres Schild im Bild. Aus der gleichen Kurvenliste Straße und Ansage ableiten. Bei der Anfahrt aufs Ziel muss die Übergabe Vorrang haben.
 
 Pflege die [Technikentscheidung](docs/ARCHITEKTUR.md) und den [neuen Bildvergleich](docs/RENNTEST.md). Halte denselben Moment vor und nach den Änderungen fest. Prüfe mit mindestens zwei getrennten Browserprofilen und teste mehrere Bildschirmgrößen sowie reduzierte Bewegung. Die Messung der Bildrate braucht eine echte Uhr.
+
+## Grafik und Steuerung · 26. Dezember 2026
+
+Bring Paket 08 vom Boulevard durch die Altstadt. Wähle die Lücke im Verkehr und bremse vor engen Stellen. Erhalte Regeln, Spielstände und vorhandene Spielarten. Nutze die bestehende Darstellung und Eingabesteuerung. Zeige die nächste Aktion vor dem Auslösen und gib nach der Eingabe eine sichtbare Rückmeldung. Bewahre das Solospiel ohne Netz und den zweiten Platz per Einladungslink.
+
+### Bedienung
+
+↑ – Treten · ← → – Lenken · ↓ / Leertaste – Bremsen · Maus ziehen – Steuern und beschleunigen
+
+Links nach oben ziehen zum Treten, seitlich zum Lenken. Rechts bremsen.
+
+### Was sich im Spiel gezeigt hat
+
+Zum Anfahren braucht das Rad einen Tritt. Der Starthinweis nennt die Bewegung nach oben und trennt sie vom Bremsen.
+
+Das Pflaster wirft schmalere Reflexe. Leuchtschriften strahlen weniger stark auf die Straße. Durch den feineren Dunst bleibt die nächste Gasse sichtbar.
+
+### Wiederholbare Prüfung
+
+Am Boulevard antreten, die Bremse lösen und durch die Altstadt bis zur Zustellung fahren. Bei gedrückter Lenkung eine zweite Eingabe ausprobieren.
+
+Mit eingerichteter Testumgebung laufen `npm test`, `npm run test:browser`, `npm run test:online`. Für die letzte Prüfung brauchen die beiden Browser eine Netzverbindung. Die [Architektur](docs/ARCHITEKTUR.md) nennt die verwendeten Bausteine und die Grenzen der Prüfung.
+
+### Bildvergleich
+
+Bild 6 von 12, Spielschritt 509 im selben Ablauf. [Spielszene als GIF ansehen](bilder/spiel.gif).
+
+| Vorher | Nachher |
+| --- | --- |
+| ![Kurierschicht vor der Änderung](bilder/steuerung-vorher.jpg) | ![Kurierschicht nach der Änderung](bilder/steuerung-nachher.jpg) |
