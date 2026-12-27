@@ -8,7 +8,7 @@ Paket 08 muss in 26 Sekunden ans andere Ende der Schichtstrecke. Auf 354 Metern 
 
 ## Start und Steuerung
 
-„Losfahren“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Modelle, Texturen und Ton entstehen im Browser.
+„Losfahren“ anklicken oder die Eingabetaste drücken. Für das Spiel genügen die Datei `index.html` und ein Browser mit WebGL 2. Three.js 0.180.0 ist eingebettet. Alleine kannst du auch ohne Netz spielen. Pflaster und Gehweg stammen von Poly Haven und stecken verkleinert in der Datei. Alles andere entsteht im Browser.
 
 - Oben oder W zum Treten. Unten, S oder die Leertaste bremst.
 - Links und rechts oder A und D zum Lehnen. Die Kamera folgt der Straße. In einer engen Kurve drückt es dich nach außen.
@@ -41,6 +41,20 @@ Bei reduzierter Bewegung in den Systemeinstellungen bleibt der Horizont waagerec
 | ![Kurierschicht, frühere Fahrt](bilder/fahrt-alt.jpg) | ![Kurierschicht, optimierte Fahrt](bilder/fahrt-neu.jpg) |
 
 253 m vor der Übergabe an der ersten engen Rechtskurve, jeweils bei Spielschritt 437.
+
+## Echte Oberflächen · 27. Dezember 2026
+
+Pflaster und Gehweg beruhen jetzt auf fotografierten Vorlagen von Poly Haven: [Kopfsteinpflaster](https://polyhaven.com/a/cobblestone_floor_07) und [Gehweg](https://polyhaven.com/a/brick_pavement_03). Sie stehen unter [CC0](https://polyhaven.com/license). Der gezeichnete Asphalt bleibt. Die Asphaltfotos wirkten im Abendlicht zu dunkel und zu glatt. Regeln, Strecke und Fahrverhalten sind gleich geblieben.
+
+| Vorher | Jetzt |
+| --- | --- |
+| ![Gezeichnete Oberflächen](bilder/polyhaven-vorher.jpg) | ![Oberflächen aus Vorlagen](bilder/polyhaven-nachher.jpg) |
+
+188 m vor dem Ziel, jeweils Spielschritt 686. Die Datei wächst von 0,65 auf 1,08 MB. Abwechselnd gemessen, in Chrome auf einem ausgelasteten Mac mit M5 Max bei 1600 × 900 und ohne Bildbegrenzung: vorher 378 und 273 Bilder pro Sekunde, jetzt 347 und 354. Der Start dauert bis zu 130 ms länger.
+
+Geprüft in Chrome mit Spielablauf, Touchgrößen, axe-core und einer Runde zu zweit über eine nachgebildete Vermittlung. Firefox und Safari liefen mit dieser Fassung noch nicht.
+
+`node werkzeug/bilder.cjs <Ordner mit den Vorlagen>` rechnet die Bilder neu.
 
 ## Erster Bildvergleich
 
@@ -105,6 +119,6 @@ npm run test:browser
 npm run test:online
 ```
 
-Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung benötigt Internet. Zwei getrennte Chrome-Prozesse öffnen einen echten Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
+Die Browserprüfung startet die Datei und eine lokale Website jeweils in Chrome, Firefox und WebKit. Sie kontrolliert in Chrome zusätzlich ausgewählte Hinweise zur Barrierefreiheit mit axe-core. Die Online-Prüfung ersetzt die Vermittlung durch eine Nachbildung, `ECHT=1` nimmt PeerJS Cloud. Zwei getrennte Chrome-Prozesse öffnen einen Raum, unterbrechen die Verbindung und prüfen Fortsetzen, Ergebnis, Revanche und Verlassen. Das ist keine Prüfung an zwei physischen Geräten in verschiedenen Netzen.
 
 [Projektauftrag und Erkenntnisse](PROMPT.md) · [Architektur](docs/ARCHITEKTUR.md)

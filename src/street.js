@@ -31,16 +31,12 @@ export function track(length,heading,level=()=>0){
   return {point,strip,place,heading,level,curve:d=>(heading(d+1)-heading(d-1))*.5};
 }
 
-export function roadMap({stone=false,color='#3a4045',lines=true,wet=true,stripe='#e1ecdc',double=false,seed=24}={}){
+export function roadMap({stone=null,color='#3a4045',lines=true,wet=true,stripe='#e1ecdc',double=false,seed=24}={}){
   const r=random(seed);
   return paint(1024,1536,(c,w,h)=>{
     c.fillStyle=color;c.fillRect(0,0,w,h);
     if(stone){
-      for(let j=-1;j<49;j++)for(let i=-1;i<=32;i++){
-        c.fillStyle='hsl('+r(18,34)+' 9% '+r(31,52)+'%)';
-        c.beginPath();c.roundRect(i*32+(j%2)*16+r(-1,1),j*32+r(-1,1),r(28,31),r(28,31),r(3,8));c.fill();
-        c.strokeStyle='#cbb9aa77';c.lineWidth=1.5;c.stroke();
-      }
+      for(let i=0;i<24;i++)c.drawImage(stone,i%4*256,floor(i/4)*256,256,256);
     }else{
       for(let i=0;i<64;i++){
         let x=r(0,w),y=r(0,h),a=r(0,TAU);c.strokeStyle=r()<.8?'#12121c99':'#cab3a24d';

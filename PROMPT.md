@@ -117,3 +117,7 @@ Bild 6 von 12, Spielschritt 509 im selben Ablauf. [Spielszene als GIF ansehen](b
 | Vorher | Nachher |
 | --- | --- |
 | ![Kurierschicht vor der Änderung](bilder/steuerung-vorher.jpg) | ![Kurierschicht nach der Änderung](bilder/steuerung-nachher.jpg) |
+
+## Echte Oberflächen · 27. Dezember 2026
+
+Ersetze Pflaster und Gehweg durch CC0-Vorlagen von Poly Haven: [Kopfsteinpflaster](https://polyhaven.com/a/cobblestone_floor_07) und [Gehweg](https://polyhaven.com/a/brick_pavement_03). Der gezeichnete Asphalt bleibt. Die Asphaltfotos wirkten im Abendlicht zu dunkel und zu glatt. Verkleinere die Vorlagen mit einem Skript im Projekt und bette sie in die HTML-Datei ein. Regeln, Strecke, Steuerung und Online-Modus bleiben unverändert. Vergleiche denselben Spielschritt und übernimm nur, was besser aussieht.

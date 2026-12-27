@@ -1,11 +1,14 @@
 import * as T from 'three';
 import {PI,TAU,sin,cos,abs,min,max,sqrt,pow,floor,round,exp,atan2,hypot,clamp,mix,smooth,damp,wrap,vec,scene,camera,renderer,state,random,run,guide,finish,stats,$,setText,axes,held,flash,impact,moment,view,sound,ambience,load,store,meter,mmss} from './engine.js';
-import {group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb} from './art.js';
+import {photo,group,mesh,mat,loft,unlit,instances,grid,paint,clouds,world,motes,glow,shade,box,rod,disc,label,bake,orb} from './art.js';
 import {person} from './people.js';
 import {track,roadMap} from './street.js';
 import {sedan} from './cars.js';
 import {brick,walls,tower,ladder,palette,shop,sign} from './city.js';
 import {cockpit} from './cab.js';
+import pflasterBild from './bilder/pflaster.webp';
+import gehwegBild from './bilder/gehweg.webp';
+const [cobbles,slabs]=await Promise.all([photo(pflasterBild),photo(gehwegBild)]);
 
 const r=random(73),goal=354;
 const turns=[[102,148,1.15],[209,266,-1.04],[300,342,.41]];
@@ -19,10 +22,10 @@ const signs=['VICO 51','YOKO 07','NIGHT 6','INDIGO 8','LUCE 23','NOVA W','HILDA 
 const names=['NOODLE YD','VEGA PRINT','BAY COFFEE','INK DEPOT','LUCAS FIX','FIVE & PINE','YARD CUTS','CORNER 38','DOT DELI','EAST THREAD','ROAST 58','MILO PIES'];
 let light,bike,clock,x,d,speed,side,lean,tilt,extra,hit,nextTick;
 function street(){
-  const m=roadMap(),old=roadMap({stone:true,lines:false,color:'#342c30',seed:82});
+  const m=roadMap(),old=roadMap({stone:cobbles.image,lines:false,seed:82});
   const asfalt=mat(0xc0cde0,{map:m,emissiveMap:m,emissive:0x9ca5c5,emissiveIntensity:.4,bumpMap:m,bumpScale:.069,roughness:.31});
   const paving=mat(0xe3cebc,{map:old,emissiveMap:old,emissive:0x9f87a9,emissiveIntensity:.48,bumpMap:old,bumpScale:.144,roughness:.83});
-  const sidewalk=mat(0x706875),painted=mat(0xddcfba),iron=mat(0x33303c);
+  const sidewalk=mat(0xb5aab4),painted=mat(0xddcfba),iron=mat(0x33303c);
   road.strip(scene,-12,128,z=>-width(z),width,asfalt,0,23);
   road.strip(scene,128,426,z=>-width(z),width,paving,0,12.5);
   for(const s of [-1,1]){
@@ -55,12 +58,7 @@ function street(){
     }
     bake(post);
   }
-  const cement=paint(160,160,(c,w,h)=>{
-    const dice=random(25);c.fillStyle='#827977';c.fillRect(0,0,w,h);
-    c.strokeStyle='#28212d';c.lineWidth=3;c.strokeRect(0,0,w,h);
-    for(let i=0;i<4200;i++){c.fillStyle=dice()<.5?'#ffebc728':'#2e203433';c.fillRect(dice(0,w),dice(0,h),dice(1,3),dice(1,4))}
-  });
-  sidewalk.map=cement;
+  slabs.repeat.set(3,1);sidewalk.map=sidewalk.bumpMap=slabs;
   const props=group(),bin=mat(0x23514d),valve=mat(0xb33428),enamel=mat(0xe4cfa2);
   for(let i=0;i<38;i++){
     const z=5+i*9.67,s=i%2?1:-1;
